@@ -1,42 +1,41 @@
 <html>
 <head>
-<title>Ontology Alignment Evaluation Initiative::2011</title>
+<title>Ontology Alignment Evaluation Initiative::2011.5</title>
 <link rel="stylesheet" type="text/css" href="style.css" />
 </head>
 <body>
 <div class="header">
-<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2011/">Ontology
-  Alignment Evaluation Initiative - OAEI-2011
-  Campaign</a><a href="http://oaei.ontologymatching.org/"><img src="../oaeismall.jpg" alt="OAEI"
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2011/">Ontology Alignment Evaluation Initiative - OAEI-2011.5 Campaign</a><a href="http://oaei.ontologymatching.org/"><img src="../oaeismall.jpg" alt="OAEI"
 		   style="float:right; margin-left: 5pt; border-style:none;"/></a>
 </div>
 
+<!--
 <div class="yellowbar">
-Evaluation campaign is over! Preliminary results <a href="results/index.html">here</a></div>
+Evaluation campaign is over! Preliminary results <a href="results/index.html">here</a>
+</div>
+-->
 
 <h1>Ontology Alignment Evaluation Initiative</h1>
-<h1>2011 Campaign</h1>
+<h1>2011.5 Campaign</h1>
 
 <p>The increasing number of methods available for schema matching/ontology integration 
   necessitate to establish a consensus for evaluation of these methods. 
 Since 2004, <a href="http://oaei.ontologymatching.org">OAEI</a> organizes evaluation campaigns aiming at evaluating ontology matching technologies.
 </p>
-<p>The OAEI 2011 campaign is associated to the <a href="http://iswc2011.semanticweb.org">ISWC</a>
-  <a href="http://om2011.ontologymatching.org">Ontology matching workshop</a>
-  to be held in Bonn, Germany in October 24, 2011.</p>
+
+<p>This year, we will execute an OAEI 2011.5 evaluation campaign, fully running on the <a href="../seals-eval.html">SEALS platform</a> and coordinated with the <a href="http://www.seals-project.eu/seals-evaluation-campaigns/2nd-seals-evaluation-campaigns/ontology-matching-evaluation-2011/ontology-matching-tools-evaluation-campaign-20115">Second SEALS evaluation campaigns</a>. The results will be discussed at the <a href="http://2012.eswc-conferences.org/">9th Extended Semantic Web Conference</a>(ESWC 2012) and will be integrated to those of OAEI 2012.
 
 <h2>Problems</h2>
 
-<p>The 2011 campaign introduces a new evaluation modality in
-  association with the <a href="http://www.seals-project.eu">SEALS
-  project</a>. Its goal is to provide more automation to the
-  evaluation and more direct feedback to the participants. The
+<p>The goal of this campaing is to provide more automation to the evaluation and more direct feedback to the participants. The
   concerned datasets are <b>benchmark</b>, <b>conference</b>
-  and <b>anatomy</b>. Participants in this modality must
+  and <b>anatomy</b>. As in OAEI 2011, participants in this modality must
   <!--register to the evaluation and--> follow
   the <a href="seals-eval.html">specific instructions for
   participation</a>.
+
 <dl compact="1">
+
 <dt>Comparison track: <a href="benchmarks">benchmark</a> <a href="seals-eval.html"><img width="30" border="0" src="../seals-logo.jpg"/></a></dt><dd>
   Like in previous campaigns, a <b>systematic benchmark series</b> has 
   to be matched. The goal of this benchmark series is to identify the areas in 
@@ -44,6 +43,7 @@ Since 2004, <a href="http://oaei.ontologymatching.org">OAEI</a> organizes evalua
   particular ontology altered in a systematic way. In 2011, we will
   use automatically generated datasets on the same mode but with a non
   disclosed ontology.</dd>
+
 <dt>Expressive ontologies</dt><dd>
 <dl compact="1">
 <dt><a href="http://web.informatik.uni-mannheim.de/oaei/anatomy11/index.html">anatomy</a> <a href="seals-eval.html"><img width="30" border="0" src="../seals-logo.jpg"/></a></dt><dd>The <b>anatomy</b>
@@ -69,12 +69,16 @@ directories (2854 and 6555 nodes each).</dd>
     using relations from the SKOS vocabulary. Results will be
     evaluated on the basis of (i) a partial reference alignment (ii) using the mapping to re-index books from one vocabulary to the other.</dd>
 </dl></dd--> 
+
+<!--
 <dt><a href="http://ai-lab-webserver.aegean.gr/oaei2011/oaei2011.html">Oriented matching</a></dt><dd>
 The track provides two datasets of real ontologies taken from a) Academia (alterations of ontologies from the benchmark series corpus of the OAEI contest), b) Course catalogs (alterations of ontologies concerning courses in the universities of Cornell and Washington). The alterations aim to introduce additional subsumption mappings between classes that cannot be inferred via reasoning. For each pair of ontologies the dataset provides reference alignments for both equivalence and subsumption mappings. The aim is to evaluate tools for their ability to (a) compute class equivalences and subsumptions, (b) compute class subsumptions without computing any equivalences, and (c) compute class subsumptions and non-class equivalences.
 </dd>
 <!--dt>Matching from the web of data</dt><dd>
 Blooms dataset. TO BE FILLED.
 </dd-->
+
+<!--
 <dt><a href="http://docatlanmod.emn.fr/Model_Matching_OAEI2011/modelmatching.html">Model matching</a></dt><dd>
 This dataset aims at comparing model matching tools from the Model-Driven Engineering (MDE)
 community on ontologies. In order, to compare model matchers to
@@ -83,6 +87,7 @@ formats: OWL and Ecore. The model to be matched have
 been automatically derived from a model-based repository.
 </dd>
 
+<!--
 <dt>Instance matching</dt>
 <dd>
 The instance data matching track aims at evaluating tools able to
@@ -116,8 +121,8 @@ the world. In the vlcr task we align three resources to each other:
 the Thesaurus of the Netherlands Institute for Sound and Vision
 (called GTAA), the New York Times subject headings and DBpedia.
 </dd-->
-</dl></dd> 
-</dl>
+<!--</dl></dd> -->
+</dl> 
 </p>
 <p>We summarize below the variation between the results expected by
   these tests (all results are given in the Alignment format):
@@ -125,7 +130,9 @@ the Thesaurus of the Netherlands Institute for Sound and Vision
 <table>
 <tr><td>test</td><td>seals</td><td>language</td><td>relations</td><td>confidence</td><td>Modalities</td><td>Language</td><td>Size (&asymp;)</td></tr>
 <tr><td>benchmarks</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL</td><td>=</td><td>[0 1]</td><td>open+blind</td><td>EN</td><td>(36+61)^2*49</td></tr>
-<tr><td>anatomy</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL</td><td>=</td><td>[0 1]</td><td>open</td><td>EN</td><td>3k*3k</td></tr>
+<tr><td>anatomy</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL</td><td>=</td><td>[0 1]</td>
+
+<!--<td>open</td><td>EN</td><td>3k*3k</td></tr>
 <tr><td>conference</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL-DL</td><td>=, <=</td><td>[0 1]</td><td>blind+open</td><td>EN</td><td>(20^2)*21</td></tr>
 <!--tr><td></td><td>OWL</td><td>=</td><td>1</td><td>blind</td><td>EN</td><td></td></tr-->
 <!--tr><td>directory</td><td></td><td>OWL</td><td>=</td><td>1</td><td>open</td><td>EN</td><td>2854*6555+4000*10^2</td></tr-->
@@ -135,11 +142,13 @@ the Thesaurus of the Netherlands Institute for Sound and Vision
 								 />narrowMatch,<br
 										  />broadMatch</td><td>1</td><td>blind</td><td>EN+DU+FR</td></tr-->
 
+<!--
 <tr><td>oriented</td><td></td><td>OWL</td><td>=,&lt;,&gt;</td><td>[0 1]</td><td>open</td><td>EN</td><td></td></tr>
 <!--tr><td>eprints</td><td></td><td>RDF</td><td>=</td><td>[0 1]</td><td>open</td><td>EN</td><td></td></tr>
 <tr><td>tap</td><td></td><td>RDF</td><td>=</td><td>[0 1]</td><td>open</td><td>EN</td><td></td></tr>
 <tr><td>iimb</td><td></td><td>RDF</td><td>=</td><td>[0 1]</td><td>open</td><td>EN</td><td></td></tr-->
 <!--tr><td>lod-based</td><td></td><td>OWL</td><td>=</td><td>[0 1]</td><td>open</td><td>EN</td><td></td></tr-->
+<!--
 <tr><td>model m.</td><td></td><td>OWL+Ecore</td><td>=</td><td>1</td><td>open</td><td>EN</td><td></td></tr>
 <tr><td>nyt</td><td></td><td>RDF</td><td>=</td><td>[0 1]</td><td>open</td><td>EN</td><td></td></tr>
 <tr><td>freebase</td><td></td><td>RDF</td><td>=</td><td>[0 1]</td><td>blind</td><td>EN</td><td></td></tr>
@@ -156,7 +165,7 @@ the Thesaurus of the Netherlands Institute for Sound and Vision
 <dl compact="1">
 <dt>benchmark, anatomy: open</dt><dd>tests are provided with the
     expected results;</dd>
-<dt>conference, imei: blind</dt><dd>these are
+<dt>conference<!--, imei-->: blind</dt><dd>these are
     blind tests, i.e., participants do not know the results;</dd> 
 <!--dt>library: expert</dt><dd>results themselves are evaluated by
     experts a posteriori on a sample of the results;</dd-->
@@ -168,11 +177,13 @@ the Thesaurus of the Netherlands Institute for Sound and Vision
     in a final task and evaluating the impact in this final task.</dd-->
 </dl>
 
+<!--
 <p>For the tracks included in the new modality,
 <strong></strong>namely<strong> benchmark</strong>, <strong>conference</strong>
 and <strong>anatomy</strong>, the participants must run their tools in the
 SEALS platform, following the <a href="seals-eval.html">instructions</a>. For the other tracks, the participants must
 return their results to organisers.</p>
+-->
 
 <p>However, the evaluation will be processed in the same three
   successive steps as before.</p>
@@ -211,12 +222,13 @@ return their results to organisers.</p>
   
 <p> Furthermore, a tool that participates in one of the tracks conducted in SEALS modality, will be evaluated with respect to all of the other tracks in SEALS modality even though the tool might be specialized for some specific kind of matching problems.</p>
   
-<p>The deadline for delivering final results is <b>September 23rd</b>,
+<p>The deadline for delivering final results is <b>March 15th</b>,
   sharp. This means for old-style tracks to submit the generated alignment.
   For tracks under the SEALS modality it means that the final version of the tool
   has been uploaded to the SEALS platform. How to wrap and zip the tool is described
   in these <a href="seals-eval.html">instructions</a>.<p>
 
+<!--
 <p>For <b>old-style tracks</b>, it is <i>highly advised</i> that participants send
   results before (preferably by September 1st) to the organisers so
   that they can check that they will be able to evaluate the results
@@ -257,12 +269,14 @@ participant.zip
 + ...
 </pre>
 </p>
+-->
 
-<p>For the <b>SEALS modality</b>, participants must have uploaded their final tool version to the SEALS portal. Participants must guarantee that their tools generate alignments in the correct format (Alignment API). The test-client available on the  <a href="seals-eval.html">instructions page</a>, can be used to ensure full compatibility with respect to required interfaces and generated output format.</p>
+<p>Participants must have uploaded their final tool version to the SEALS portal. Participants must guarantee that their tools generate alignments in the correct format (Alignment API). The test-client available on the  <a href="seals-eval.html">instructions page</a>, can be used to ensure full compatibility with respect to required interfaces and generated output format.</p>
 
+<!--
 <p>All participants will also provide, for September 26th, a paper to be
   published in the proceedings.</p>
-
+>
 <p>All participants are required to provide a
   link to their program and parameter set. For
   participants of tracks in the SEALS modality
@@ -275,14 +289,14 @@ participant.zip
   alignments are those involving classes and 
   properties of the given ontologies. So these alignments should not
   align individuals, nor entities from the external ontologies.</p>
-
-
+-->
 
 <h3>Evaluation Phase</h3>
 
 <p>The <b>organizers</b> will evaluate the results of the algorithms
   used by the participants and provide comparisons on the basis of the
   provided alignments.</p>
+<!--
 <p>In order to ensure that it will be possible to process
   automatically the provided results, <b>participants</b>
   are requested to provide (preliminary) results by September 1st (old-style tracks). In
@@ -320,29 +334,18 @@ platform as well as generate alignments in the correct format.
 
 <p>
 <dl compact="1">
-<dt>May 30th</dt><dd><strike>datasets are out</strike></dd>
-<dt>June 27th</dt><dd><strike>end of commenting period</strike></dd>
-<dt>July 6th</dt><dd><strike>tests are frozen</strike></dd>
-<dt>September 1st</dt><dd><strike>participants send preliminary
-    results for interoperability-checking (old-style tracks), or
-    ensure that the last version of their tools is submitted to the SEALS platform (SEALS
-    tracks, see further instructions for at
-    the <a href="#ex">Execution phase</a>)</strike></dd>
-
-<dt>September 23rd</dt>
-<dd><strike>participants send final results (old-style
-    tracks) or submit the ultimate tool version to the SEALS platform (SEALS tracks)</strike>.
-</dd>
-
-<dt>September 26th</dt>
-<dd><strike>participants send their papers describing their systems and analysing their results. </strike></dd>
-    
-<dt>October 24th</dt><dd>final results ready and <a href="http://om2011.ontologymatching.org">OM-2011 workshop</a>.</dd>
-
+<dt><b>January 15th</b></dt><dd>datasets available.</dd>
+<dt><b>March 15th</b></dt><dd>participants send final versions of their tools.</dd>
+<dt><b>April - March</b></dt><dd>evaluation is executed and results are analyzed.</dd>
+<dt><b>May 27-31</b></dt><dd>final results are discussed at ESWC 2012.</dd>
+<!--
 <dt>November 15th</dt><dd>participants send final versions of papers
     to Cassia Trojahn and Pavel Shvaiko (for publication in CEUR proceedings).</dd>
+-->
 </dl>
 </p>
+
+<!--
 
 <h2>Presentation</h2>
 
@@ -402,6 +405,7 @@ campaign.
   at <a href="http://iswc2011.semanticweb.org">ISWC 2011</a> taking
   place at Bonn (DE) in October, 2011. We hope to see you there.</p>
 
+-->
 <h2>Tools and material</h2>
 
 <p>Here are some tools that may help participants.</p>
