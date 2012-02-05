@@ -90,7 +90,7 @@ Participants have to follow this procedure (some participants of OAEI 2010 and 2
 	</li>
 	
 
-	<li><b>Upload wrapped version of your matching tool and ask for a dry run.</b>
+	<li><b>Upload wrapped version of your matching tool and ask for a dry run.</b> Note that an uploaded tool is  available via the webpages only for the organizers of the evalation campaign and for the owner of the tool itself. 
        <!--
         <span class="important">Deadline 15th March 2011</span>
         Once you finished the step of tool wrapping and successfully made the tests described in the tutorial, you can upload your tool. Go to the SEALS portal (<a href="http://www.seals-project.eu/">http://www.seals-project.eu/</a>) and log-in. Click on the link 'Upload a tool version', choose your tool, specify version information and upload the zip-file. On request, we evaluate your system on the platform to ensure compatibility. This step is not yet automated and it requires us to manually run your wrapped tool inside the platform. For doing so, you have to write an email (contact address at the end of this page) and tell us about the evaluation request, also refering to the uploaded version of your tool. As an answer we will tell you a few days (up to one week) later whether your systems can be run on the SEALS platform and generates meaningful values. In the future this step will be fully automated. For OAEI 2011, we will do it like that. In case of problems a cycle from step 3 to step 5 is suggested.
@@ -113,7 +113,7 @@ Once these steps have been conducted, we run all systems on the SEALS platform a
 <p>We have prepared a comprehensive PDF-tutorial for wrapping an ontology matching tool. You can download it here:</p>
 
 <ul>
-	<li><a href="http://oaei.ontologymatching.org/2011/tutorial/tutorialv3.pdf">Download Tutorial (v3)</a> and 
+	<li><a href="http://oaei.ontologymatching.org/2011.5/tutorial/tutorialv3.pdf">Download Tutorial (v3)</a> and 
 	<a href="http://oaei.ontologymatching.org/2011/tutorial/MatcherBridge.java">MatcherBridge.java</a> presented in the appendix.</li>
 </ul>
 
@@ -125,7 +125,7 @@ Once these steps have been conducted, we run all systems on the SEALS platform a
 	<li><a href="http://oaei.ontologymatching.org/2011/tutorial/linux/demomatcher-package.zip">Download demomatcher-package.zip</a> for LINUX (example of a tool correctly packaged)<br/>
 	or <a href="http://oaei.ontologymatching.org/2011/tutorial/windows/demomatcher-package.zip">download demomatcher-package.zip</a> for WINDOWS <br/>&nbsp;</li>
 	<li><a href="http://oaei.ontologymatching.org/2011/tutorial/seals-omt-validator.jar">Download seals-omt-validator.jar</a> (validates the structure and content of the zipped tool package)</li>
-	<li><a href="http://oaei.ontologymatching.org/2011/tutorial/seals-omt-client.jar">Download seals-omt-client.jar</a> (interfaces and client to execute the final tool package)</li>
+	<li><a href="http://oaei.ontologymatching.org/2011.5/tutorial/seals-omt-client.jar">Download seals-omt-client.jar</a> (interfaces and client to execute the final tool package)</li>
 </ul>
 
 <p>We encourage developers to use the <a href="http://oaei.ontologymatching.org/2011/align.html">Alignement API</a>. For developers using it, the following ant package is available for packaging and validating the wrapped tools: <p>
@@ -136,7 +136,9 @@ Once these steps have been conducted, we run all systems on the SEALS platform a
 
 
 <p>
-Within the Tutorial we show how you can use your wrapped tool to run locally a full evaluation. Note that this is an additonal benefit of the tutorial and the client, which is delivered together with the tutorial, because it allows you to compute precision and recall for the OAEI 2010 datasets and for the Benchmark2 from 2011.</p>
+Within the Tutorial we show how you can use your wrapped tool to run locally a full evaluation. Thus, you can compute precision and recall for all of those testsuites listed <a href="suites.html">here</a> at any time in your development process.</p>
+
+<p>Note also that we have modified seals-omt-client.jar compared to the OAEI 2011 version to allow a more flexible way of running testsuites. See Section 5.2 in the tutorial. This modification is fully backwards-compatible, i.e. the new version of the client works with all of the tools wrapped for OAEI 2011. No changes are required!</p>
 
 <h2>Track specific participation</h2>
 

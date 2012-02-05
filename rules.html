@@ -23,7 +23,7 @@ Evaluation campaign is over! Preliminary results <a href="results/index.html">he
 <h1>Ontology Alignment Evaluation Initiative</h1>
 <h1>How to interprete OAEI rules</h1>
 
-<p>It is not always easy to see whteher a certain aspect of a mathcing systems implementation is valid againts the rules or is not in line with the rules of OAEI. To enable a better understanding, we present a list of typical examples together with short explanations.
+<p>It is not always easy to see whether a certain aspect of a matching system implementation is valid against the rules. To enable a better understanding, we present a list of typical examples together with short explanations.
 </p>
 
 <h2>Examples for breaking the rules</h2>
@@ -36,7 +36,7 @@ Evaluation campaign is over! Preliminary results <a href="results/index.html">he
 	<li><span class="incorrect">Several predefined configurations that are activated by detecting certain namespaces, e.g. it is checked for the occurence of a specific string like "benchmark".</span><br/>
 	<i>Why incorrect: No need for an explanation.</i></li>
 	<li><span class="incorrect">A system is trained on OAEI datasets to automatically choose from a set of predefined settings.</span><br/>
-	<i>Why incorrect: Such a straegy does not take into account that this approach can result in learning something that works very well for OAEI datasets, but the results of the learning process might nevertheless be completely unreasonable. Moreover, see the general remark on machine learning from above.</i></li>
+	<i>Why incorrect: Such a strategy does not take into account that this approach can result in learning something that works very well for OAEI datasets, but the results of the learning process might nevertheless be completely unreasonable. Moreover, see the general remark on machine learning from above.</i></li>
 </ul>
 
 
@@ -45,14 +45,15 @@ Evaluation campaign is over! Preliminary results <a href="results/index.html">he
 
 
 <ul>
-	<li><span class="correct">A specific large-scale ontology matching strategy is activated, if the ontologies to be matched have more than 1000 concepts.</span><br/>
+	<li><span class="correct">A specific large-scale ontology matching strategy is automatically activated, if the ontologies to be matched have more than 1000 concepts.</span><br/>
 	<i>Why correct: This rule of thumb is intended to work well for both OAEI testcases and other ontology matching problems. It is in general, a reasonable distinction that is guided by detecting a characteristic of the matching problem, which is relevant for solving it.</i></li>
-	<li><span class="correct">You measure the similarity of the ontologies to be matched prior to the matching process. The higher the similarity is, the more weight you put to smilarity flooding.</span><br/>
+	<li><span class="correct">The similarity of the ontologies to be matched is measured prior to the core matching process. The higher the similarity is, the more weight you put to smilarity flooding.</span><br/>
 	<i>Why correct: See remark above.</i></li>
-	<li><span class="correct">You analyze labels in a preprocessing step. If you detect biomedical terms, you activate UMLS as background knowledge.</span><br/><i>Why incorrect: Again, the same argument as above holds. Given a non OAEI matching problem, it can be argued that the conditional usage of UMLS will have no negative effects on matching non-biomedical ontologies and probably a positive effect on matching biomedical ontologies.</i></li>
+	<li><span class="correct">Labels are analzed in a preprocessing step. If biomedical terms are detected, activate UMLS is activated as background knowledge.</span><br/><i>Why correct: Again, the same argument as above holds. Given a non OAEI matching problem, it can be argued that the conditional usage of UMLS will have no negative effects on matching non-biomedical ontologies and probably a positive effect on matching biomedical ontologies.</i></li>
 </ul>
 
-
+<p>This listing is for sure not complete. Please contact OAEI organizers if you are thinking about an issue that is not clarified by this listing.
+</p>
 
 <div class="address">
 <div class="footer">http://oaei.ontologymatching.org/2011.5/</div>
