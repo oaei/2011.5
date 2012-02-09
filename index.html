@@ -23,26 +23,29 @@ Evaluation campaign is over! Preliminary results <a href="results/index.html">he
 Since 2004, <a href="http://oaei.ontologymatching.org">OAEI</a> organizes evaluation campaigns aiming at evaluating ontology matching technologies.
 </p>
 
-<p>This year, we will execute an OAEI 2011.5 evaluation campaign, fully running on the <a href="../seals-eval.html">SEALS platform</a> and coordinated with the <a href="http://www.seals-project.eu/seals-evaluation-campaigns/2nd-seals-evaluation-campaigns/ontology-matching-evaluation-2011/ontology-matching-tools-evaluation-campaign-20115">Second SEALS evaluation campaigns</a>. The results will be discussed at the <a href="http://2012.eswc-conferences.org/">9th Extended Semantic Web Conference</a>(ESWC 2012) and will be integrated to those of OAEI 2012.
+<p>This year, we will execute an OAEI 2011.5 evaluation campaign,
+  fully running on the <a href="../seals-eval.html">SEALS platform</a>
+  and coordinated with
+  the <a href="http://www.seals-project.eu/seals-evaluation-campaigns/2nd-seals-evaluation-campaigns/ontology-matching-evaluation-2011/ontology-matching-tools-evaluation-campaign-20115">Second
+    SEALS evaluation campaigns</a>. The results will be reported at
+  the <a href="http://oeg-lia3.dia.fi.upm.es/iwest2012/">2nd iWEST workshop</a> of the <a href="http://2012.eswc-conferences.org/">9th Extended Semantic Web Conference</a> (ESWC 2012) and will be integrated to those of OAEI 2012.
 
 <h2>Problems</h2>
 
-<p>The goal of this campaign is to provide more automation to the evaluation and more direct feedback to the participants. The
-  concerned datasets are <b>benchmark</b>, <b>conference</b>
-  and <b>anatomy</b>. As in OAEI 2011, participants in this modality must
-  <!--register to the evaluation and--> follow
+<p>The goal of this campaign is to provide more automation to the evaluation and more direct feedback to the participants. As in OAEI 2011, participants in this modality must follow
   the <a href="seals-eval.html">specific instructions for
   participation</a>.
 
 <dl compact="1">
 
-<dt><b>Comparison track</b>: <a href="http://oaei.ontologymatching.org/2011/benchmarks/">benchmark</a> <a href="seals-eval.html"><img width="30" border="0" src="../seals-logo.jpg"/></a></dt><dd>
+<!-- JE: suppressed for 2011.5 -->
+<!--dt><b>Comparison track</b>: <a href="http://oaei.ontologymatching.org/2011/benchmarks/">benchmark</a> <a href="seals-eval.html"><img width="30" border="0" src="../seals-logo.jpg"/></a></dt><dd>
   Like in previous campaigns, a <b>systematic benchmark series</b> has 
   to be matched. The goal of this benchmark series is to identify the areas in 
   which each alignment algorithm is strong and weak. The test is based on one 
   particular ontology altered in a systematic way. In 2011, we will
   use automatically generated datasets on the same mode but with a non
-  disclosed ontology.</dd>
+  disclosed ontology.</dd-->
 
 <dt><b>Expressive ontologies</b>:</dt><dd>
 <dl compact="1">
@@ -66,16 +69,16 @@ This dataset is composed of a subset of the Conference dataset, translated in ei
 <dd>
 This track consists of finding alignments between the Foundational Model of Anatomy (FMA), SNOMED CT, and the National Cancer Institute Thesaurus (NCI). These ontologies are semantically rich and contain tens of thousands of classes. <b>Note that for the OAEI 2011.5 only the case FMA-NCI will be evaluated.</b> UMLS Metathesaurus has been selected as the basis for the track reference alignments.
 </dd>
-
 </dl>
 
-
-<dt><b>Scalability tests</b>: <a href="scalability/index.html">new generated benchmarks</a></dt><dd>
-In order to test the ability of matchers to deal with data sets of increasing number of elements, we generated new benchmarks datasets from seed ontologies with different sizes. </dd>
+<dt><b>Scalability tests</b>: <a href="scalability/index.html">new generated benchmarks</a> <a href="seals-eval.html"><img width="30" border="0" src="../seals-logo.jpg"/></a></dt><dd>
+In order to test the ability of matchers to deal with data sets of
+increasing number of elements, we generated new benchmark datasets, in
+the same models as the previous benchmarks, from seed ontologies with different sizes.</dd>
 </dl> 
 </p>
 
-<p>We summarize below the variation between the results expected by
+<!--p>We summarize below the variation between the results expected by
   these tests (all results are given in the Alignment format):
 <center>
 <table>
@@ -84,7 +87,7 @@ In order to test the ability of matchers to deal with data sets of increasing nu
 <tr><td>benchmarks</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL</td><td>=</td><td>[0 1]</td><td>open+blind</td><td>EN</td><td>(36+61)^2*49</td></tr>
 <tr><td>anatomy</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL</td><td>=</td><td>[0 1]</td>
 <td>open</td><td>EN</td><td>3k*3k</td></tr>
-<tr><td>conference</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL-DL</td><td>=, <=</td><td>[0 1]</td><td>blind+open</td><td>EN</td><td>(20^2)*21</td></tr>
+<tr><td>conference</td><td><a href="seals-eval.html"><img width="20" border="0" src="../seals-logo.jpg"/></a></td><td>OWL-DL</td><td>=, <=</td><td>[0 1]</td><td>blind+open</td><td>EN</td><td>(20^2)*21</td></tr-->
 
 <!--tr><td></td><td>OWL</td><td>=</td><td>1</td><td>blind</td><td>EN</td><td></td></tr-->
 <!--tr><td>directory</td><td></td><td>OWL</td><td>=</td><td>1</td><td>open</td><td>EN</td><td>2854*6555+4000*10^2</td></tr-->
@@ -112,176 +115,28 @@ In order to test the ability of matchers to deal with data sets of increasing nu
 
 <h2>Evaluation process</h2>
 
-<p>Each data set has a different evaluation process. They can be
-  roughly divided into four groups:
-<dl compact="1">
-<dt>benchmark, anatomy: open</dt><dd>tests are provided with the
-    expected results;</dd>
-<dt>conference<!--, imei-->: blind</dt><dd>these are
-    blind tests, i.e., participants do not know the results;</dd> 
-<!--dt>library: expert</dt><dd>results themselves are evaluated by
-    experts a posteriori on a sample of the results;</dd-->
-<!--dt>conference: consensus</dt><dd>requires that participants
-    send their results to organisers, the results are not
-    pre-determined through reference alignments but computed and/or
-    discussed as a consensus among given results.</dd-->
-<!--dt>library: task-based</dt><dd>results are evaluated by using them
-    in a final task and evaluating the impact in this final task.</dd-->
-</dl>
-
-<!--
-<p>For the tracks included in the new modality,
-<strong></strong>namely<strong> benchmark</strong>, <strong>conference</strong>
-and <strong>anatomy</strong>, the participants must run their tools in the
-SEALS platform, following the <a href="seals-eval.html">instructions</a>. For the other tracks, the participants must
-return their results to organisers.</p>
--->
-
-<p>However, the evaluation will be processed in the same three
-  successive steps as before.</p>
-
-<h3>Preparatory Phase </h3>
-
-<p>Ontologies are described in OWL-DL and serialized 
-  in the RDF/XML format. The expected alignments are provided in the
-  <a href="align.html">Alignment format</a> expressed in RDF/XML.
-<p>The ontologies and alignments of the evaluation are provided in
-  advance during the period between <b>January 15th</b> and <b>February 15th</b>. This gives
-  potential participants the occasion to send observations, bug
-  corrections, remarks and other test cases to the organizers. The
-  goal of this primary period is to be sure that the delivered 
-  tests make sense to the participants. The feedback is important, so
-  all participants should not hesitate to provide it. The tests will
-  certainly change after this period, but only for ensuring a better
-  participation to the tests. The final test bases will be released on
-  <b>February 15th</b>.</p>
-
-<h3><a name="ex"/>Execution Phase </h3>
-
-<p>During the execution phase the <b>participants</b> will use their
-  algorithms to automatically match the ontologies. 
-  Participants should only use one algorithm and the <b>same set of
-  parameters</b> for all tests in all tracks. Of course, it is fair to
-  select the 
-  set of parameters that provide the best results (for the tests where
-  results are known). Beside the
-  parameters the input of the algorithms must be the two provided
-  ontology to match and any general purpose resource available to
-  everyone (that is no resource especially designed for the test). In
-  particular, participants should not use the data (ontologies
-  and results) from other test sets to help their algorithm. <b>And
-  cheating is not fair!</b></p>
-  
-<!--
-<p> Furthermore, a tool that participates in one of the tracks conducted in SEALS modality, will be evaluated with respect to all of the other tracks in SEALS modality even though the tool might be specialized for some specific kind of matching problems.</p>
--->
-  
-<p>The deadline for delivering final results is <b>March 15th</b>,
-  sharp. It means that the final version of the tool
-  has been uploaded to the SEALS platform. How to wrap and zip the tool is described
-  in these <a href="seals-eval.html">instructions</a>.<p>
-
-<!--
-<p>For <b>old-style tracks</b>, it is <i>highly advised</i> that participants send
-  results before (preferably by September 1st) to the organisers so
-  that they can check that they will be able to evaluate the results
-  smoothly and can provide some feedback to participants.
-  For <b>tracks under the SEALS modality</b> a similar check is requested.
-  A preliminary version has to be uploaded to the SEALS portal to check technical compatibility.
-  Again, details can be found <a href="seals-eval.html">here</a>.
-  Note that we recommend to upload a first version much earlier
-  to avoid any risks.</p>
-  
-<p>Participants of <b>old-style tracks</b> will provide their alignment for each test
-  in the <a href="align.html">Alignment
-  format</a>. The results will be provided in a <i>zip</i> file containing
-  one directory per test (named after its number) and each directory
-  containing one result file in the
-  RDF/XML <a href="align.html">Alignment 
-  format</a> with always the same name
-  (e.g., participant.rdf replacing "participant" by the name you want
-  your system to appear in the results, limited to 6 alphanumeric characters). This should yield the following structure:
-<pre>
-participant.zip
-+- benchmarks
-|  +- 101
-|  |  +- participant.rdf
-|  +- 103
-|  |  +- participant.rdf
-|  + ...
-+- anatomy
-|  +- 1
-|  |  +- participant.rdf
-|  +- 2
-|  |  +- participant.rdf
-|  +- ...
-+- directory
-|  +- 1
-|  |  +- participant.rdf
-|  + ...
-+ ...
-</pre>
+<p>The evaluation process follows the same pattern:
+<ol>
+<li>Participants wrap their tools as a <a href="file://localhost/Web/html/oaei/seals-eval.html">SEALS platform package</a> and
+  register them to the <a href="http://www.seals-project.eu/">SEALS portal</a>;</li>
+<li>Participants can test their tools with the <a href="file://localhost/Web/html/oaei/seals-eval.html">SEALS client</a> on the
+  <a href="suites.html">dataset provided with reference alignments</a> (until March 15th);</li>
+<li>Organisers run the evaluation on the SEALS platform from the
+  tools registered in the platform and with both blind and published
+  datasets;</li>
+<li>Results are (automatically) available on the <a href="http://www.seals-project.eu/">SEALS portal</a>.</li>
+</ol>
 </p>
--->
 
-<p>Participants must have uploaded their final tool version to the SEALS portal. Participants must guarantee that their tools generate alignments in the correct format (Alignment API). The test-client available on the  <a href="seals-eval.html">instructions page</a>, can be used to ensure full compatibility with respect to required interfaces and generated output format.</p>
-
-<!--
-<p>All participants will also provide, for September 26th, a paper to be
-  published in the proceedings.</p>
->
-<p>All participants are required to provide a
-  link to their program and parameter set. For
-  participants of tracks in the SEALS modality
-  this issue is already solved by
-  uploading the tool to the SEALS portal.
-  In the paper there should just be a note about the version that has 
-  been uploaded and used for OAEI 2011.</p>
-
-<p>Apart from the instance matching track, the only interesting
-  alignments are those involving classes and 
-  properties of the given ontologies. So these alignments should not
-  align individuals, nor entities from the external ontologies.</p>
--->
-
-<h3>Evaluation Phase</h3>
-
-<p>The <b>organizers</b> will evaluate the results of the algorithms
-  used by the participants and provide comparisons on the basis of the
-  provided alignments.</p>
-<!--
-<p>In order to ensure that it will be possible to process
-  automatically the provided results, <b>participants</b>
-  are requested to provide (preliminary) results by September 1st (old-style tracks). In
-  the case of blind tests only the organizers will do the evaluation
-  with regard to the withheld alignments.
-
-  
- <!-- In the case of double blind
-  tests, the <b>participants</b> will provide a version of their
-  system and the values of the parameters if any.
-  An email with the location of the required zip files must be sent to
-  the contact addresses below. -->
- </p> 
-
-<!--<p>For the SEALS modality, the participants must
-ensure by August 30th that their tools run correctly in the SEALS
-platform as well as generate alignments in the correct format.
-</p>-->
 <p>The standard evaluation measures will be precision and recall
   computed against the reference alignments. For the matter of
   aggregation of the measures we will use weighted harmonic means
   (weight being the size of reference alignment). 
   <a
   href="http://www.oracle.com/technology/products/text/htdocs/imt_quality.htm?_template=/ocom/ocom_item_templates/print">Precision/recall
-  graphs</a> will also be computed, so it is advised that participants
+  graphs</a> may also be computed, so it is advised that participants
   provide their results with a weight to each correspondence they
-  found (participants can provide two alignment results:
-  &lt;name&gt;.rdf for the selected alignment and
-  &lt;name&gt;-full.rdf for the alignment with weights. <!--Additionally, with the
-  help of the SEALS platform, we will be able to measure runtime and
-  alignment coherence for the <strong>anatomy</strong>
-  and <strong>conference</strong> tracks.--></p>
+  found.</p>
 
 <h2><a name="schedule">Schedule</a></h2>
 
@@ -290,75 +145,11 @@ platform as well as generate alignments in the correct format.
 <dt><b>January 15th</b></dt><dd>datasets available.</dd>
 <dt><b>March 15th</b></dt><dd>participants send final versions of their tools.</dd>
 <dt><b>March - April</b></dt><dd>evaluation is executed and results are analyzed.</dd>
-<dt><b>May 27-31</b></dt><dd>final results are discussed at ESWC 2012.</dd>
-<!--
-<dt>November 15th</dt><dd>participants send final versions of papers
-    to Cassia Trojahn and Pavel Shvaiko (for publication in CEUR proceedings).</dd>
--->
+<dt><b>May 27-31</b></dt><dd>final results are reported at ESWC 2012.</dd>
+<dt><b>Later on</b></dt><dd>results to be recomputed and integrated for OAEI 2012.</dd>
 </dl>
 </p>
 
-<!--
-
-<h2>Presentation</h2>
-
-<p>From the results of the experiments the participants are expected
-  to provide the organisers with a paper to be published in the proceedings   
-  of the Ontology matching workshop. 
-  The paper must be no more than 8 pages long and formatted using the
-  <a href="http://www.springer.com/lncs">LNCS Style</a>.
-  To ensure easy comparability among the participants it has to follow the given 
-  outline. A package with LaTeX and Word templates is made available <a href="templates.zip">here</a>.
-  The above mentioned paper must be sent in PDF format before September 26th to
-  Cassia . Trojahn (a) inrialpes . fr with copy to
-  pavel (a) dit . unitn . it.</p>
-<p>Participants may also submit a longer version of their paper,
-  with a length justified by its technical content,
-  to be published online in the CEUR-WS collection and on the OAEI web
-  site (this last paper will be due just before the workshop).</p>
-<p>The outline of the paper is as below (see templates for more details):
-<ol type="1">
-  <li>Presentation of the system<br />
-    <ol>
-      <li> State, purpose, general statement</li>
-      <li> Specific techniques used</li>
-      <li> Adaptations made for the evaluation</li>
-      <li> Link to the system and parameters file</li>
-      <li> Link to the set of provided alignments (in align format)</li>
-    </ol>
-  </li>
-  <li>Results<br />
-    <ul 1>
-      <li>2.x) a comment for each dataset performed</li>
-    </ul>
-  <li>General comments<br />
-    (not necessaryly by putting the section below but preferably in
-    this order).
-    <ol>
-      <li> Comments on the results (strength and weaknesses)</li>
-      <li> Discussions on the way to improve the proposed system</li>
-      <li> Comments on the OAEI procedure (including comments on the SEALS evaluation, if relevant)</li>
-      <li> Comments on the OAEI test cases</li>
-      <li> Comments on the OAEI measures</li>
-      <li> Proposed new measures</li>
-    </ol>
-  </li>
-  <li>Conclusions<br />
-  <li>References<br />
-</ol>
-</p>
-<p>
-These papers are not peer-reviewed and are here to keep track of the
-participations and the description of matchers which took part in the
-campaign.
-</p>
-<p>The results from both selected participants and organizers will be presented 
-  at the <a href="http://om2011.ontologymatching.org">Ontology
-  matching workshop</a>
-  at <a href="http://iswc2011.semanticweb.org">ISWC 2011</a> taking
-  place at Bonn (DE) in October, 2011. We hope to see you there.</p>
-
--->
 <h2>Tools and material</h2>
 
 <p>Here are some tools that may help participants.</p>
