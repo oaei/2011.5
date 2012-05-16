@@ -196,7 +196,7 @@ Three test suites (data sets) of 94 tests for each benchmark were used for measu
 </p>
 
 <p>
-The following table presents the average precision, F-measure and recall for the 3 runs and for each benchmark. We confirmed, as it was already done in the previous 2011 campaign, that these three runs are not really necessary, as even if some matchers exhibit non deterministic behavior on a test case basis, their average measures on the whole data set remains almost the same. It can be seen from the table that some matchers exhibit similar behavior between different benchmarks, but other ones show great variations rendering non significant alignments in some cases. The provenance benchmark is the one having the greatest deviations if we compare for each system its performance against the other benchmarks. More fine grained analysis will be presented soon.
+The following table presents the average precision, F-measure and recall for the 3 runs and for each benchmark. We confirmed, as it was already done in the previous 2011 campaign, that these three runs are not really necessary, as even if some matchers exhibit non deterministic behavior on a test case basis, their average measures on the whole data set remains almost the same. It can be seen from the table that some matchers exhibit similar behavior between different benchmarks, but other ones show great variations rendering non significant alignments in some cases.
 </p>
 
 <center>
@@ -311,6 +311,111 @@ u/r: uncompleted results, crashed or got stuck with some test<br />
 All results have been stored in the SEALS Raw Result Repository (RRS) and are available through the <a href="http://www.seals-project.eu/">SEALS portal</a> with the identifiers <i>OMT-2011.5-%BENCHMARK%-benchmarks-r%RUN%-%SYSTEM%-rr</i> for raw results and <i>OMT-2011.5-%BENCHMARK%-benchmarks-r%RUN%-%SYSTEM%-ir</i> for interpretations. For example <i>OMT-2011.5-jerm-benchmarks-r2-Hertuda-rr</i> for the raw results of the second run of the jerm benchmark for Hertuda.
 </p>
 
+<p>
+Based on the standard deviation for F-measure, which is shown in the next table, the less variable matcher is MaasMtch, followed by WeSeE. The matcher having the greatest variability was GOMMA, but this is due to the result obtained with the provenance benchmark. We exclude from this table matchers that were not able to pass at least one run for provenance and finance benchmarks.
+</p>
+
+<center>
+<table border="1" cellpadding="4" cellspacing="0" rules="COLS">
+<caption><i>Variability of results based on F-measure</i></caption>
+<tr class="header"><td  class="text"> Matching system </td>
+<td> biblio </td>
+<td > jerm </td>
+<td> provenance </td>
+<td> finance </td>
+<td>Standard deviation</td>
+</tr>
+<tr class="odd"><td class="text"> MaasMtch</td>
+<td>0.50</td>
+<td>0.52</td>
+<td>0.50</td>
+<td>0.52</td>
+<td>0.01</td>
+</tr>
+<tr class="even"><td class="text"> WeSeE</td>
+<td>0.67</td>
+<td>0.68</td>
+<td>0.64</td>
+<td>0.69</td>
+<td>0.02</td>
+</tr>
+<tr class="odd"><td class="text"> Lily</td>
+<td>0.75</td>
+<td>0.71</td>
+<td>0.68</td>
+<td>u/r</td>
+<td>0.04</td>
+</tr>
+<tr class="even"><td class="text"> LogMapLt</td>
+<td>0.58</td>
+<td>0.67</td>
+<td>0.66</td>
+<td>0.66</td>
+<td>0.04</td>
+</tr>
+<tr class="odd"><td class="text"> MapSSS</td>
+<td>0.86</td>
+<td>0.76</td>
+<td>0.75</td>
+<td>0.83</td>
+<td>0.05</td>
+</tr>
+<tr class="even"><td class="text"> Hertuda</td>
+<td>0.67</td>
+<td>0.66</td>
+<td>0.54</td>
+<td>0.60</td>
+<td>0.06</td>
+</tr>
+<tr class="odd"><td class="text"> MapPSO</td>
+<td>0.20</td>
+<td>0.05</td>
+<td>0.07<sup>*</sup></td>
+<td>0.16<sup>**</sup></td>
+<td>0.07</td>
+</tr>
+<tr class="even"><td class="text"> LogMap</td>
+<td>0.48</td>
+<td>0.66</td>
+<td>0.66</td>
+<td>0.60</td>
+<td>0.08</td>
+</tr>
+<tr class="odd">
+<td class="text"> Aroma</td>
+<td>0.76</td>
+<td>0.96</td>
+<td>0.60</td>
+<td>0.70</td>
+<td>0.15</td>
+</tr>
+<tr class="even"><td class="text"> MapEVO</td>
+<td>0.37</td>
+<td>0.04</td>
+<td>0.01</td>
+<td>0.02</td>
+<td>0.17</td>
+</tr>
+<tr class="odd"><td class="text"> GOMMA</td>
+<td>0.67</td>
+<td>0.67</td>
+<td>0.22</td>
+<td>0.66</td>
+<td>0.22</td>
+</tr>
+</table>
+<p><small>u/r: uncompleted results, crashed or got stuck with some test<br />
+*: just one of three runs was completed<br />
+**: just two of three runs were completed<br />
+</small></p>
+</center>
+
+<p>
+From the table we also observe that almost all of the tools got better results with biblio benchmark. Finally, the group of best systems in each data set remains relatively the same across the different seed ontologies: MapSSS revealed having the best results for three of the four benchmarks, with Aroma, Lily and WeSeE as followers.
+</p>
+
+<h2>Precision/recall graphs</h2>
+
 <h2>Runtime results</h2>
 
 <p>
@@ -318,7 +423,7 @@ We used a 3GHz Xeon 5472 (4 cores) machine running Linux Fedora 8 with 8GB RAM. 
 </p>
 
 <p>
-Just one test suite of 15 tests were used for each benchmark. The following table presents the runtime measurement (in seconds) for those test suites. At a first glance, we observe that some tools exhibit a more or less stable behavior with respect to the number of classes and properties contained in the seed ontologies; other ones exhibit a chaotic one as big differences are observed in their behavior when dealing with finance benchmark. As for compliance, more fine grained analysis will be presented soon.
+Just one test suite of 15 tests were used for each benchmark. The following table presents the runtime measurement (in seconds) for those test suites. At a first glance, we observe that some tools exhibit a more or less stable behavior with respect to the number of classes and properties contained in the seed ontologies; other ones exhibit a chaotic one as big differences are observed in their behavior when dealing with different benchmarks.
 </p>
 
 <center>
@@ -373,6 +478,38 @@ Just one test suite of 15 tests were used for each benchmark. The following tabl
 u/r: uncompleted results, crashed or got stuck with some test<br />
 </small></p>
 </center>
+
+<p>
+The following figure shows a semi-log graph for runtime measurement against benchmark size in terms of classes and properties with the y-axis representing the runtime in a logarithmic scale. Just three points were included for Lily as we were not able to run finance benchmark with it. As it could be naturally expected, all tools have associated with them increasing functions with respect to benchmark sizes.
+</p>
+
+<div style="text-align: center;">
+<p>
+<img
+src="runtimes.png" alt="Runtimes in Benchmark datasets" 
+style="border-style: none; float: center; margin-left: 5pt;">
+</p>
+
+<p>Runtime measurement VS ontology size (classes+properties)</p>
+</div>
+
+<p>
+Some observations can be done from the graph:
+</p>
+
+<ol>
+	<li>LogMapLt is the fastest tool, followed by GOMMA, Aroma and LogMap; LogMapLt being a lightweight version of LogMap, the shape of their graphs is almost the same. GOMMA and Aroma exhibit very close behaviors, so close that it is difficult to distinguish one from the other in the graph. Hertuda had a good result for biblio benchmark as it was almost the same than GOMMA and Aroma, but its response clearly degrades with the rest of the benchmarks. The rest of the tools have greatest results for all benchmarks, with Lily being the slowest tool.</li>
+	<li>Even if we can not generalize for all available ontologies in the WWW from our experiments, the graph confirms what we said about behavior stability, at least for the benchmarks and test suites used. Two "families" of tools can be derived. The first one comprehends tools for which the results obtained stay inside the same vertical slice in our logarithmic graph. We include in this "family" LogMapLt, LogMap, Aroma, GOMMA, Hertuda and WeSeE (even if WeSeE had biggest results than other tools). The second one includes the rest of the tools, which exhibit big jumps between one benchmark and the next one; their results start at one vertical slice and finish at a different slice. Some of them jump even two or three slices between biblio and finance benchmarks.</li>
+</ol>
+
+<p>
+The experiments also show that tools are more sensitive to classes and properties contained in the ontologies than to the number of triplets. A graph relating runtime with triplets contained in the benchmarks could also be drawn to support this affirmation, but it is enough to observe the fact that biblio and jerm original ontologies have almost the same number of triplets, but results obtained for those benchmarks are very different for almost all of the tools.
+</p>
+
+<p>
+More interesting analysis could be done to relate runtime response and precision and recall. Those analysis will maybe integrated in the following campaigns.
+</p>
+
 
 <h2>Contact</h2>
 
