@@ -1,0 +1,491 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+
+<title>OAEI 2011.5::Large Biomedical Ontologies Track</title>
+<link rel="stylesheet" type="text/css" href="../../style.css">
+<link rel="stylesheet" type="text/css" href="style.css">
+</head><body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/">Ontology
+  Alignment Evaluation Initiative - OAEI-2011.5 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/">
+  <img src="../../../oaeismall.jpg" style="float: right; margin-left: 10pt; margin-right: 10pt; margin-bottom: 10pt; border-style: none;" width="175px"></a>
+  <a href="http://www.seals-project.eu/">
+<img src="../../Seals-logo-5.png" style="clear: right; float: right; margin-right: 20pt; margin-left: 10pt; margin-bottom: 10pt; border-style: none;" width="150px"></a>
+</div>
+
+
+
+<h1>Large Biomedical Ontologies Track</h1>
+
+
+
+<h2>Results OAEI 2011.5</h2>
+
+
+<p>
+We have evaluated (modified or new) systems submitted to the OAEI 2011.5, and (non-modified) systems from the OAEI 2011 able to cope 
+with the Anatomy track:
+
+<ul>
+<li><b>OAEI 2011:</b> AgrMaker, Aroma, CSA, Lily</li>
+<li><b>OAEI 2011.5 (Modified):</b> CODI, LogMap, MapEVO, MapPSO, MapSSS, MaasMatch, YAM++</li>
+<li><b>OAEI 2011.5 (New):</b> AUTOMSv2, GOMMA, LogMapLt, Hertuda, WeSeE</li>
+</ul>
+</p>
+
+
+<p>
+In order to complement scalability,
+we have executed all systems in two different settings: 
+(1) a standard laptop with 2 cores and 4Gb or RAM, and (2) a high performance server with 16 CPUs and 10 Gb.
+In total, 9 (out of 16) systems have been able to cope with at least one of the matching problems of the track.
+AgrMaker, AUTOMSv2, Lily and YAM++ failed to process the input ontologies and threw an 
+Exception. We should emphasise that AgrMaker and Lily did not submit a version to OAEI 2011.5 and thus did not
+test the input ontologies of the track.  
+CODI, Hertuda and WeSeE, on the other hand, threw an exception related to insufficient memory when processing the smallest 
+matching problem. Note that, CODI was evaluated in a different setting using only 7Gb.
+</p>
+
+<p>
+Together with precision, recall, f-value and runtimes we have also evaluated the coherence of alignments. We have reported (1) number of 
+unsatisfiabilities when reasoning (using <a href="http://www.hermit-reasoner.com/">HermiT</a>) with the input ontologies together with the computed mappings, (2) the ratio/degree of unsatisfiable classes 
+with respect to the size of the merged ontology (based on the <i>Unsatisfiability Measure</i> proposed in [1]), and (3) an approximation of the
+<i>root</i> unsatisfiability. The root unsatisfiability aims at providing a more precise amount of errors, since many of the 
+unsatisfiabilities  may be derived (i.e., a subclass of an unsatisfiable class will also be reported as unsatisfiable). 
+The provided approximation is based on LogMap's (incomplete) repair facility and shows the number of classes that this facility needed 
+to repair in order to solve (most of) the unsatisfiabilities [2].
+</p>
+
+
+<p>Next tables summarise the obtained results for each system in the three matching problems. We have ordered systems in terms of F-value with respect to the <i>refined UMLS-based reference alignment</i> 
+(this <a href="ref_umls_alignments.html">curated reference alignment</a> has been automatically created and it is the first step for the creation of an error-free
+<i>silver standard</i>. For next OAEI we aim at "harmonising" the output of the different matching tools together with the current UMLS-based mapping sets). 
+Note that we have evaluated GOMMA system with two different configurations. In one we activated the usage of background knowledge (bk) and in the other we deactivated this feature (nobk). 
+The background knowledge of GOMMA-bk involves the application of mapping composition techniques and the reuse of mappings from FMA-UMLS and NCI-UMLS. Although, the reference alignment of this 
+track is also based on UMLS, we consider the alignments provided by GOMMA-bk very interesting. 
+</p>
+
+<p>It is worth mentioning that LogMapLt has been used as a base-line since it only applies simple string equivalence techniques.  
+</p>
+
+
+<h3>FMA-NCI small overlapping</h3>
+
+<p>
+GOMMA-bk obtained the best results in terms of both recall and F-value while GOMMA-nobk provided the most precise alignments, 
+for the matching problem involving the small (overlapping) modules of FMA and NCI.
+We can appreciate that GOMMA (with its two configurations) and LogMap are bit ahead with respect to Aroma, MaasMatch, CSA and MapSSS
+in terms of F-value. Furthermore, our base-line LogMapLt also provided better results in terms of both precision and recall.
+MapSSS provided a good precision, however the F-value was damaged due to the low recall of its mappings.
+Nevertheless, these tools can deal with large ontologies such as FMA and NCI and they will be very helpful for the creation of the future <i>silver 
+standard</i> reference alignment for the track.
+</p>
+
+
+<p>
+MapPSO and MapEVO are two especial cases for which we did not obtain meaningful alignments. 
+Both systems generate comprehensive alignments, however, they only
+found a few correct correspondences. Furthermore, when running in the server, MapPSO threw an exception 
+related to the parallelisation of its algorithm. 
+
+The reason of such low quality results is mostly due to MapEVO and MapPSO configurations for this track.
+MapEVO and MapPSO algorithms work iteratively converging towards an optimum alignment and are designed  
+to be executed on a large parallel infrastructure. MapEVO and MapPSO authors reduced significantly 
+the number of iterations and parallel threads due to infrastructure availability.
+</p>
+
+
+<p>
+The runtimes were quite good in general. Only MaasMatch and CSA needed more than 2.5 and 4 hours, respectively, to complete the task.
+Furthermore, MaasMatch did not finished after more than 12 hours of execution in the laptop setting. 
+We can also appreciate that, in some cases, times in the server are reduced in more than 50&#37.
+</p>
+
+<p>
+Regarding mapping coherence, only LogMap generates an almost clean output. In the table, we can appreciate that even the most precise mappings 
+(GOMMA-nobk) lead to a huge amount of unsatisfiable classes when reasoning together with the input ontologies;
+and thus, it proves the importance of using techniques to assess the coherence of the generated alignments. 
+Unfortunately, LogMap and CODI are the unique systems (participating in the OAEI 2011.5) that use such techniques.  
+</p>
+
+
+
+<table cellpadding="4" cellspacing="0">
+
+<tr class="header"><td  class="header" rowspan="2"> System </td><td  class="header" rowspan="2" colspan="1"> # Mappings </td><td  class="header" colspan="3"> Refined UMLS </td><td  class="header" colspan="3"> Original UMLS </td> <td  class="header" colspan="2"> Time (s)</td> </td> <td  class="header" colspan="3"> Incoherence Analysis</td></tr>
+<tr class="header"><td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td><td  class="header"> F-value </td> <td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td><td  class="header"> F-value </td> <td  class="header"> Server</td> <td  class="header"> Laptop</td> <td  class="header"> Unsat.</td> <td  class="header"> Degree </td> <td  class="header"> Root Unsat.</td></tr>
+
+<tr class="odd"><td class="text"> GOMMA-bk </td> <td> 2,878 </td>
+	<td> 0.925 </td> <td> <b>0.918</b> </td> <td> <b>0.921</b> </td>
+	<td> 0.957 </td> <td> <b>0.910</b> </td> <td> <b>0.933</b> </td>
+	<td> 34 </td> <td> 67 </td>
+	<td> 6,292 </td> <td class="right"> 61.78&#37; </td> <td> 251 </td> 
+</tr>
+
+
+<tr class="even"><td class="text"> LogMap </td> <td> 2,739 </td>
+	<td> 0.935 </td> <td> 0.884 </td> <td> 0.909 </td>
+	<td> 0.952 </td> <td> 0.863 </td> <td> 0.905 </td>
+	<td> 20 </td> <td> 41 </td>
+	<td> 2 </td> <td class="right"> 0.02&#37; </td> <td> <b>2</b> </td> 
+</tr>
+
+
+
+<tr class="odd"><td class="text"> GOMMA-nobk </td> <td> 2,628 </td>
+	<td> <b>0.945</b> </td> <td> 0.857 </td> <td> 0.899 </td>
+	<td> <b>0.973</b> </td> <td> 0.846 </td> <td> 0.905 </td>
+	<td> 27 </td> <td> 50 </td>
+	<td> 2,130 </td> <td class="right"> 20.92&#37; </td> <td> 132 </td> 
+</tr>
+
+
+<tr class="base"><td class="text"> LogMapLt </td> <td> 2,483 </td>
+	<td> 0.942 </td> <td> 0.807 </td> <td> 0.869 </td>
+	<td> 0.969 </td> <td> 0.796 </td> <td> 0.874 </td>
+	<td> 10 </td> <td> 12 </td>
+	<td> 2,104 </td> <td class="right"> 20.66&#37; </td> <td> 118 </td> 
+</tr>
+
+
+<tr class="odd"><td class="text"> Aroma </td> <td> 2,575 </td>
+	<td> 0.802 </td> <td> 0.713 </td> <td> 0.755 </td>
+	<td> 0.824 </td> <td> 0.702 </td> <td> 0.758 </td>
+	<td> 68 </td> <td> 140 </td>
+	<td> 7,558 </td> <td class="right"> 74.21&#37; </td> <td> 489 </td> 
+</tr>
+
+
+
+<tr class="even"><td class="text"> MaasMatch </td> <td> 3,696 </td>
+	<td> 0.580 </td> <td> 0.744 </td> <td> 0.652 </td>
+	<td> 0.597 </td> <td> 0.730 </td> <td> 0.657 </td>
+	<td> 9,437 </td> <td> - </td>
+	<td> 9,718 </td> <td class="right"> 95.42&#37; </td> <td> 1952 </td> 
+</tr>
+
+
+
+<tr class="odd"><td class="text"> CSA </td> <td> 3,607 </td>
+	<td> 0.514 </td> <td> 0.640 </td> <td> 0.570 </td>
+	<td> 0.528 </td> <td> 0.629 </td> <td> 0.574 </td>
+	<td> 14,414 </td> <td> 26,580 </td>
+	<td> 9,590 </td> <td class="right"> 94.17&#37; </td> <td> 3808 </td> 
+</tr>
+
+
+<tr class="even"><td class="text"> MapSSS </td> <td> 1,483 </td>
+	<td> 0.840 </td> <td> 0.430 </td> <td> 0.569 </td>
+	<td> 0.860 </td> <td> 0.422 </td> <td> 0.566 </td>
+	<td> 571 </td> <td> 937 </td>
+	<td> 565 </td> <td class="right"> 5.55&#37; </td> <td> 87 </td> 
+</tr>
+
+
+<tr class="red"><td class="text"> MapPSO </td> <td> 3,654 </td>
+	<td> 0.021 </td> <td> 0.025 </td> <td> 0.023 </td>
+	<td> 0.022 </td> <td> 0.027 </td> <td> 0.024 </td>
+	<td> - </td> <td> 41,686 </td>
+	<td> 10,145 </td> <td class="right"> 99.62&#37; </td> <td> 5176 </td> 
+</tr>
+
+
+<tr class="red"><td class="text"> MapEVO </td> <td> 633 </td>
+	<td> 0.003 </td> <td> 0.001 </td> <td> 0.002 </td>
+	<td> 0.003 </td> <td> 0.001 </td> <td> 0.002 </td>
+	<td> 2,985 </td> <td> 5,252 </td>
+	<td> 9164 </td> <td class="right"> 89.98&#37; </td> <td> 370 </td> 
+</tr>
+
+
+</table>
+
+
+<br/><br/>
+
+<h3>FMA-NCI extended overlapping</h3>
+
+<p>
+MaasMatch failed to complete the matching problem using the extended overlapping modules of FMA and NCI. 
+It threw an exception related to memory requirements when running in the server with 10Gb and it did not end after 5 days 
+of execution using 20Gb.
+</p>
+
+<p>LogMap provided the best results in terms of Precision and F-value, 
+whereas GOMMA-bk got the best recall. F-values have decreased considerably with respect to the 
+previous matching problem. This is due to the fact that this matching problem involves much more possible candidate mappings.
+CSA is, however, an exception, since (surprisingly) it maintained exactly the same results.
+</p>
+
+<p>
+The runtimes were still very good for GOMMA-bk, GOMMA-nobk, LogMap and LogMapLt. However the required time for Aroma increased considerably. 
+Furthermore, CSA threw an exception related to memory requirements when running in the laptop.
+</p>
+
+
+<table cellpadding="4" cellspacing="0">
+
+<tr class="header"><td  class="header" rowspan="2"> System </td><td  class="header" rowspan="2" colspan="1"> # Mappings </td><td  class="header" colspan="3"> Refined UMLS </td><td  class="header" colspan="3"> Original UMLS </td> <td  class="header" colspan="2"> Time (s)</td> </td> <td  class="header" colspan="3"> Incoherence Analysis</td></tr>
+<tr class="header"><td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td><td  class="header"> F-value </td> <td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td><td  class="header"> F-value </td> <td  class="header"> Server</td> <td  class="header"> Laptop</td> <td  class="header"> Unsat.</td> <td  class="header"> Degree </td> <td  class="header"> Root Unsat.</td></tr>
+
+
+<tr class="even"><td class="text"> LogMap </td> <td> 2,664 </td>
+	<td> <b>0.877</b> </td> <td> 0.806 </td> <td> <b>0.840</b> </td>
+	<td> <b>0.887</b> </td> <td> 0.782 </td> <td> <b>0.831</b> </td>
+	<td> 72 </td> <td> 150 </td>
+	<td> 5 </td> <td class="right"> 0.01&#37; </td> <td> <b>2</b> </td> 
+</tr>
+
+
+
+<tr class="odd"><td class="text"> GOMMA-bk </td> <td> 2,942 </td>
+	<td> 0.817 </td> <td> <b>0.830</b> </td> <td> 0.823 </td>
+	<td> 0.838 </td> <td> <b>0.815</b> </td> <td> 0.826 </td>
+	<td> 216 </td> <td> 557 </td>
+	<td> 7,304 </td> <td class="right"> 13.41&#37; </td> <td> 161 </td> 
+</tr>
+
+
+
+
+<tr class="even"><td class="text"> GOMMA-nobk </td> <td> 2,631 </td>
+	<td> 0.856 </td> <td> 0.777 </td> <td> 0.815 </td>
+	<td> 0.873 </td> <td> 0.760 </td> <td> 0.813 </td>
+	<td> 160 </td> <td> 541 </td>
+	<td> 2,127 </td> <td class="right"> 3.91&#37; </td> <td> 74 </td> 
+</tr>
+
+
+
+
+<tr class="base"><td class="text"> LogMapLt </td> <td> 3,219 </td>
+	<td> 0.726 </td> <td> 0.807 </td> <td> 0.764 </td>
+	<td> 0.748 </td> <td> 0.796 </td> <td> 0.771 </td>
+	<td> 26 </td> <td> 26 </td>
+	<td> 12,682 </td> <td class="right"> 23.29&#37; </td> <td> 446 </td> 
+</tr>
+
+
+
+
+<tr class="even"><td class="text"> CSA </td> <td> 3,607 </td>
+	<td> 0.514 </td> <td> 0.640 </td> <td> 0.570 </td>
+	<td> 0.528 </td> <td> 0.629 </td> <td> 0.574 </td>
+	<td> 14,048 </td> <td> - </td>
+	<td> 49,831 </td> <td class="right"> 91.51&#37; </td> <td> 1,794 </td> 
+</tr>
+
+
+
+<tr class="odd"><td class="text"> Aroma </td> <td> 3,796 </td>
+	<td> 0.471 </td> <td> 0.616 </td> <td> 0.534 </td>
+	<td> 0.484 </td> <td> 0.607 </td> <td> 0.539 </td>
+	<td> 2,088 </td> <td> 4,484 </td>
+	<td> 23,298 </td> <td class="right"> 42.79&#37; </td> <td> 1,551 </td> 
+</tr>
+
+
+
+
+
+<tr class="even"><td class="text"> MapSSS </td> <td> 2,314 </td>
+	<td> 0.459 </td> <td> 0.366 </td> <td> 0.407 </td>
+	<td> 0.471 </td> <td> 0.360 </td> <td> 0.408 </td>
+	<td> 20,352 </td> <td> 31,560 </td>
+	<td> 8,401 </td> <td class="right"> 15.43&#37; </td> <td> 247 </td> 
+</tr>
+
+
+
+<tr class="red"><td class="text"> MapPSO </td> <td> 25,510 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> - </td> <td> 1,491 </td>
+	<td> 54,451 </td> <td class="right"> 99.99&#37; </td> <td> - </td> 
+</tr>
+
+
+<tr class="red"><td class="text"> MapEVO </td> <td> 14,482 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> 119 </td> <td> 156 </td>
+	<td> 54,449 </td> <td class="right"> 99.99&#37; </td> <td> - </td> 
+</tr>
+
+
+<tr class="red"><td class="text"> MaasMatch </td> <td> - </td>
+	<td> - </td> <td> - </td> <td> - </td>
+	<td> - </td> <td> - </td> <td> - </td>
+	<td> - </td> <td> - </td>
+	<td> - </td> <td class="right"> - </td> <td> - </td> 
+</tr>
+
+
+</table>
+
+
+<br/><br/>
+
+
+
+<h3>FMA-NCI whole ontologies</h3>
+
+<p>
+ For the matching problem involving the whole FMA and NCI ontologies, 
+ LogMap obtained the best results in terms of Precision and F-value when comparing with the refined reference alignment. However,
+ GOMMA-bk was the best tool in terms of both Recall and F-measure when comparing the original UMLS-based alignment.
+ Again, the F-values decreased with respect the previous matching problem.
+</p>
+
+
+<p>
+Regarding scalability, MapSSS joined CSA and also failed to complete the matching task in the laptop setting. 
+The runtimes for GOMMA-bk and GOMMA-nobk also suffered an important increase. Nevertheless, they still require less than 20 minutes 
+(in the server setting) to complete the largest matching problem of the track.
+</p>
+
+
+<table cellpadding="4" cellspacing="0">
+
+<tr class="header"><td  class="header" rowspan="2"> System </td><td  class="header" rowspan="2" colspan="1"> # Mappings </td><td  class="header" colspan="3"> Refined UMLS </td><td  class="header" colspan="3"> Original UMLS </td> <td  class="header" colspan="2"> Time (s)</td> </td> <td  class="header" colspan="3"> Incoherence Analysis</td></tr>
+<tr class="header"><td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td><td  class="header"> F-value </td> <td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td><td  class="header"> F-value </td> <td  class="header"> Server</td> <td  class="header"> Laptop</td> <td  class="header"> Unsat.</td> <td  class="header"> Degree </td> <td  class="header"> Root Unsat.</td></tr>
+
+
+<tr class="even"><td class="text"> LogMap </td> <td> 2,658 </td>
+	<td> <b>0.868</b> </td> <td> 0.796 </td> <td> <b>0.830</b> </td>
+	<td> <b>0.875</b> </td> <td> 0.769 </td> <td> 0.819 </td>
+	<td> 126 </td> <td> 247 </td>
+	<td> 9 </td> <td class="right"> 0.01&#37; </td> <td> <b>2</b> </td> 
+</tr>
+
+
+
+<tr class="odd"><td class="text"> GOMMA-bk </td> <td> 2,983 </td>
+	<td> 0.806 </td> <td> <b>0.830</b> </td> <td> 0.818 </td>
+	<td> 0.826 </td> <td> <b>0.815</b> </td> <td> <b>0.820</b> </td>
+	<td> 1,093 </td> <td> 2,880 </td>
+	<td> 17,005 </td> <td class="right"> 11.67&#37; </td> <td> 280 </td> 
+</tr>
+
+
+
+<tr class="even"><td class="text"> GOMMA-nobk </td> <td> 2,665 </td>
+	<td> 0.845 </td> <td> 0.777 </td> <td> 0.810 </td>
+	<td> 0.862 </td> <td> 0.759 </td> <td> 0.807 </td>
+	<td> 960 </td> <td> 2,876 </td>
+	<td> 5,238 </td> <td class="right"> 3.60&#37; </td> <td> 97 </td> 
+</tr>
+
+
+
+<tr class="base"><td class="text"> LogMapLt </td> <td> 3,466 </td>
+	<td> 0.675 </td> <td> 0.807 </td> <td> 0.735 </td>
+	<td> 0.695 </td> <td> 0.796 </td> <td> 0.742 </td>
+	<td> 57 </td> <td> 66 </td>
+	<td> 26,429 </td> <td class="right"> 18.14&#37; </td> <td> 574 </td> 
+</tr>
+
+
+
+<tr class="even"><td class="text"> CSA </td> <td> 3,607 </td>
+	<td> 0.514 </td> <td> 0.640 </td> <td> 0.570 </td>
+	<td> 0.528 </td> <td> 0.629 </td> <td> 0.574 </td>
+	<td> 14,068 </td> <td> - </td>
+	<td> 122,296 </td> <td class="right"> 83.93&#37; </td> <td> 3,734 </td> 
+</tr>
+
+
+										
+
+<tr class="odd"><td class="text"> Aroma </td> <td> 4,080 </td>
+	<td> 0.467 </td> <td> 0.657 </td> <td> 0.546 </td>
+	<td> 0.480 </td> <td> 0.647 </td> <td> 0.551 </td>
+	<td> 9,503 </td> <td> 15,725 </td>
+	<td> 117,314 </td> <td class="right"> 80.51&#37; </td> <td> 1,561 </td> 
+</tr>
+
+
+
+<tr class="even"><td class="text"> MapSSS </td> <td> 2,440 </td>
+	<td> 0.426 </td> <td> 0.359 </td> <td> 0.390 </td>
+	<td> 0.438 </td> <td> 0.353 </td> <td> 0.391 </td>
+	<td> 170,056 </td> <td> - </td>
+	<td> 33,186 </td> <td class="right"> 22.78&#37; </td> <td> 339 </td> 
+</tr>
+
+
+
+
+<tr class="red"><td class="text"> MapPSO </td> <td> 59,706 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> - </td> <td> 8,090 </td>
+	<td> 145,704 </td> <td class="right"> 99.99&#37; </td> <td> - </td> 
+</tr>
+
+
+<tr class="red"><td class="text"> MapEVO </td> <td> 33,771 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> 0.000 </td> <td> 0.000 </td> <td> 0.000 </td>
+	<td> 440 </td> <td> 531 </td>
+	<td> 145,677 </td> <td class="right"> 99.99&#37; </td> <td> - </td> 
+</tr>
+
+
+<tr class="red"><td class="text"> MaasMatch </td> <td> - </td>
+	<td> - </td> <td> - </td> <td> - </td>
+	<td> - </td> <td> - </td> <td> - </td>
+	<td> - </td> <td> - </td>
+	<td> - </td> <td class="right"> - </td> <td> - </td> 
+</tr>
+
+
+</table>
+
+
+<br/><br/>
+
+
+
+<!--
+<h2>Acknowledgements</h2>
+
+<p>We would like to thank the participants and organisers of the OAEI campaigns, especially Christian Meilicke 
+for his help in the setting up of this track.</p>
+-->
+
+
+
+<h2>References</h2>
+
+<p>[1] Christian Meilicke and Heiner Stuckenschmidt. Incoherence as a basis for measuring the
+quality of ontology mappings. In Proc. of 3rd International Workshop on Ontology Matching (OM), 2008.
+<a href="om2008_Tpaper1.pdf">[url]</a>
+</p>
+
+<p>[2] Ernesto Jimenez-Ruiz and Bernardo Cuenca Grau. LogMap: Logic-based and scalable ontology matching. 
+In Proc. of 10th International Semantic Web Conference (ISWC), 2011. <a href="paper_ISWC2011.pdf">[url]</a>
+</p>
+
+
+
+<h2>Contact</h2>
+
+<p>This track is organised by <a href="http://www.cs.ox.ac.uk/isg/people/ernesto.jimenez/">Ernesto Jimenez Ruiz</a>, 
+<a href="http://www.cs.ox.ac.uk/isg/people/bernardo.cuencagrau/">Bernardo Cuenca Grau</a> and 
+<a href="http://www.cs.ox.ac.uk/isg/people/ian.horrocks/">Ian Horrocks</a>,
+ and supported by the <a href="http://www.seals-project.eu/">SEALS</a> and <a href="http://www.cs.ox.ac.uk/isg/projects/LogMap/">LogMap</a> projects. 
+ If you have any question/suggestion related to the results of this track, feel free to write an email to ernesto 
+[at] cs [.] ox [.] ac [.] uk</p>
+
+<!-- <div class="address">
+<div class="footer">http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/</div> -->
+<!--$Id$-->
+<!--</div>-->
+<div class="address">
+Original page: <a href="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/2011.5/results2011.5.html">http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/2011.5/results2011.5.html</a> [cached: 18/06/2012]
+<div class="footer">http://oaei.ontologymatching.org/2011.5/results/largeBioMed/</div>
+
+</body></html>
