@@ -1,0 +1,228 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+
+<title>OAEI 2011.5::Large Biomedical Ontologies Track</title>
+<link rel="stylesheet" type="text/css" href="../style.css">
+</head><body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/">Ontology
+  Alignment Evaluation Initiative - OAEI-2011.5 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/">
+  <img src="../oaeismall.jpg" style="float: right; margin-left: 10pt; margin-right: 10pt; margin-bottom: 10pt; border-style: none;" width="175px"></a>
+  <a href="http://www.seals-project.eu/">
+<img src="../Seals-logo-5.png" style="clear: right; float: right; margin-right: 20pt; margin-left: 10pt; margin-bottom: 10pt; border-style: none;" width="150px"></a>
+</div>
+
+<!--
+<a href="http://www.cs.ox.ac.uk/isg/projects/LogMap/">
+<img src="../../LogMap/LM_logo.jpg" style="clear: right; float: right; margin-right: 10pt; margin-left: 10pt; border-style: none;" width="150px"></a>
+-->
+
+<h1>OAEI 2011.5::Large Biomedical Ontologies Track</h1>
+
+
+<p><b>NEWS:</b>
+ 
+<ul>
+	<li><b><a href="../results/largeBioMed/index.html">2011.5 results available now!</a></b></li>
+</ul>
+
+</p>
+
+
+
+<h2>General description</h2>
+
+<p>This track consists of finding alignments between the 
+<a href="http://sig.biostr.washington.edu/projects/fm/">Foundational Model of Anatomy</a> (FMA),
+<a href="http://www.ihtsdo.org/index.php?id=545">SNOMED CT</a>, 
+and the <a href="http://ncit.nci.nih.gov/">National Cancer Institute Thesaurus</a> (NCI). These ontologies are semantically rich and 
+contain tens of thousands of classes. <b>Note that for the <a href="../index.html">OAEI 2011.5</a> 
+only the case FMA-NCI will be evaluated.</b> 
+</p>
+
+<p><a href="http://www.nlm.nih.gov/research/umls/">UMLS Metathesaurus</a> has been selected as the basis for the 
+track reference alignments.
+UMLS  is currently the most comprehensive effort for integrating independently-developed medical thesauri and ontologies,
+including FMA, SNOMED CT, and NCI. The integration of new UMLS sources combines automatic techniques, 
+expert assessment, and auditing protocols. 
+</p>
+
+
+<!--
+<p><b>IMPORTANT NEWS:</b> 
+</p><ul>
+	<li><b><a href="results2011.5.html">2011.5 results available now!</a></b></li>
+</ul>
+<p></p>
+-->
+
+
+<h2>Reference alignments</h2>
+
+<p>Although the standard UMLS distribution does not directly provide sets of "mappings" (in the OAEI sense) between the integrated ontologies, it is 
+relatively straightforward to extract mapping sets from the information provided in the distribution files 
+(see <a href="../results/largeBioMed/ref_umls_alignments.html">UMLS-based reference alignments</a> for details).</p>
+
+<p>It has been noticed, however, that although these mappings have been
+manually curated by domain experts, they lead to a significant number of logical
+inconsistencies when integrated with the corresponding source ontologies.
+In this track we will compare the results of the matching tools both against the original
+UMLS mapping set and a refined/repaired set that do not lead to such inconsistencies 
+(see <a href="../results/largeBioMed/ref_umls_alignments.html">UMLS-based reference alignments</a> for details).</p>
+
+<p>The reference alignments between FMA and NCI can be downloaded from the following SEALS repository links:</p>
+
+<ul>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/original-fma-a-nci-a/component/reference">Original UMLS mappings</a>: 3024 mappings ("=").</li>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/clean-fma-a-nci-a/component/reference">Refined UMLS mappings</a>: 2898 mappings ("=", "<", ">")</li>
+</ul>
+	
+	
+	
+
+<h2><a name="datasets">Data sets</a></h2>
+
+Complete datasets can be downloaded as a <a href="LargeBioMedSuiteTest.zip">zip file</a>
+
+<h3>FMA-NCI matching problem</h3>
+
+<p>
+We have split the FMA-NCI matching problem in three subtasks: (1) considering the small (overlapping) modules of FMA and NCI, 
+(2) considering the <i>extended</i> (overlapping) modules and, (3) considering the whole ontologies as input.
+The reference alignments will be the same for the three cases, however the complexity will be different, 
+in terms of both performance and scalability, since larger ontologies will also involve more possible candidate mappings.
+</p>  
+
+<p>Note that ontologies have been normalised for the OAEI, as a result the 
+synonyms of concept names are provided as "rdfs:label" annotations.
+</p>
+
+
+<h4>FMA-NCI small overlapping</h4>
+
+<p>
+This dataset consists of two fragments/modules of FMA and NCI, which represent their respective overlappings.
+The FMA module contains 3,696 concepts (5% of FMA), while the NCI module contains 6,488 concepts (10% of NCI).
+
+The small modules can be downloaded from the following SEALS repository links:
+</p>
+
+<ul>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/original-fma-a-nci-a/component/source">oaei2012_FMA_small_overlapping_nci.owl</a></li>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/original-fma-a-nci-a/component/target">oaei2012_NCI_small_overlapping_fma.owl</a></li>
+</ul>
+	
+
+<h4>FMA-NCI extended overlapping</h4>
+
+<p>
+This dataset consists of two fragments/modules of FMA and NCI, which represent their respective <i>extended</i> overlapping.
+The FMA (extended) module contains 28,861 concepts (37% of FMA), while the NCI (extended) module contains 25,591 concepts (38% of NCI).
+
+The extended modules can be downloaded from the following SEALS repository links:
+</p>
+
+<ul>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/original-fma-b-nci-b/component/source">oaei2012_FMA_big_overlapping_nci.owl</a></li>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/original-fma-b-nci-b/component/target">oaei2012_NCI_big_overlapping_fma.owl</a></li>
+</ul>
+
+ 
+<h4>FMA-NCI whole ontologies</h4>
+
+<p>
+This dataset consists of the whole FMA and NCI ontologies, which consist of 78,989 and 66,724 concepts, respectively. Note that, if you are
+using the OWL API, the following parameter "-DentityExpansionLimit=100000000" should be given to the JVM.
+	
+The ontologies can be downloaded from the following SEALS repository links:
+</p>
+
+<ul>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/original-fma-c-nci-c/component/source">oaei2012_FMA_whole_ontology.owl</a></li>
+<li><a href="http://seals-test.sti2.at/tdrs-web/testdata/persistent/cf0378d9-da30-4b58-b937-192028ed4961/a9fe4a9b-54c0-4ecf-bdfe-f405cf72193d/suite/original-fma-c-nci-c/component/target">oaei2012_NCI_whole_ontology.owl</a></li>
+</ul>
+
+
+
+<h2>Modalities</h2>
+
+<p>This track has two main objectives. On the one hand, it intends to evaluate the performance of matching tools when matching real large scale
+ontologies. On the other hand, it aims at creating an error-free "silver standard" reference alignment by "harmonising" the output of 
+different matching and/or debugging tools, together with the current UMLS mapping sets. 
+</p>
+
+<p>Regarding the use of background knowledge, the OAEI rules state that a resource (i.e. a third biomedical ontology) especially  
+designed for the test is not allowed. Particularly, matching tools using UMLS as background knowledge 
+will have an advantage since the reference alignment is also based on UMLS. Nevertheless, it will  
+be interesting to evaluate the performance of a tool <u>with</u> and <u>without</u> specialised background knowledge. 
+Moreover, matching 
+tools using UMLS may be specially helpful in the creation of the proposed "silver standard" reference alignment. 
+</p>
+
+<h3>Task 1: standard matching</h3>
+
+<p>For this task the generated alignment should be an optimal 
+solution to the matching problem with respect to both recall and 
+precision. In the evaluation we will focus on the f-value. 
+Furthermore, we also motivate the creation of an error-free output, that is, 
+the extracted mappings together with the ontologies should not lead to (many) 
+unsatisfiabilities.</p> 
+
+<h3>Task 2: mapping debugging (optional)</h3>
+
+<p>Mapping debugging tools are also welcome to provide a revised version of the original UMLS mappings, 
+similar to the current provided refinement.</p>
+
+<p>We aim at harmonising different revised subsets of the UMLS mappings together with the outputs of the participants from Task 1 
+in order to create an error-free "silver standard" reference alignment. Participant outputs will also be compared against the 
+silver standard in order to analyse how different are w.r.t. the other tools.</p>
+
+
+<h2>Support by SEALS</h3>
+
+<p>
+The evaluation of Task 1 will be run with support of <a href="http://www.seals-project.eu/">SEALS</a>. 
+This requires that you wrap your matching tool in a way that allows us to execute it on the 
+<a href="../seals-eval.html">SEALS platform</a>. 
+</p>
+
+<p>Task 2 will be optional and will be run in an 'off-line' way.</p>
+
+
+<h2>Schedule</h2>
+
+<p>The schedule given at <a href="../index.html#schedule">http://oaei.ontologymatching.org/2011.5/index.html#schedule</a> is also binding for this track.</p>
+
+
+<h2>Acknowledgements</h2>
+
+<p>We would like to thank the participants and organisers of the OAEI campaigns, especially Christian Meilicke 
+for his help in the setting up of this track.</p>
+
+
+<!--
+<h2>Related Links</h2>
+<ul>	
+	<li>Webpage of the <a href="http://www.seals-project.eu/">SEALS Project</a>	</li>
+	<li><a href="http://oaei.ontologymatching.org/2011.5/seals-eval.html">SEALS platform evaluation modalities</a> for OAEI</li>	
+	<li>UMLS, fma, nci and snomed links, papers...
+</ul>
+-->
+
+<h2>Contact</h2>
+
+<p>This track is organized by <a href="http://www.cs.ox.ac.uk/isg/people/ernesto.jimenez/">Ernesto Jimenez Ruiz</a>, 
+<a href="http://www.cs.ox.ac.uk/isg/people/bernardo.cuencagrau/">Bernardo Cuenca Grau</a> and 
+<a href="http://www.cs.ox.ac.uk/isg/people/ian.horrocks/">Ian Horrocks</a>,
+ and supported by the <a href="http://www.seals-project.eu/">SEALS</a> and <a href="http://www.cs.ox.ac.uk/isg/projects/LogMap/">LogMap</a> projects. 
+ If you have any problems working with the ontologies or any suggestions 
+related to this track, feel free to write an email to ernesto 
+[at] cs [.] ox [.] ac [.] uk</p>
+
+<div class="address">
+Original page: <a href="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/2011.5/">http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/2011.5/</a> [cached: 04/07/2012]
+<div class="footer">http://oaei.ontologymatching.org/2011.5/largeBioMed/</div>
+</div>
+</body></html>
